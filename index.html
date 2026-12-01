@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SOLARIS ATELIER — Living Motion, Physics &amp; Light</title>
+  <meta name="description" content="An interactive digital sculpture gallery pushing WebGL shaders, Verlet spring physics, and scroll-driven kinetic typography." />
+
+  <!-- Editorial & Architectural Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&family=Syne:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles/main.css" />
+
+  <!-- Native ES Module Import Map for Pinned Three.js -->
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js"
+      }
+    }
+  </script>
+
+  <!-- Pinned Motion & Smooth Scroll Engines -->
+  <script defer src="https://cdn.jsdelivr.net/npm/lenis@1.1.13/dist/lenis.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js"></script>
+  <script defer src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js"></script>
+  <script type="module" src="scripts/choreography.js"></script>
+</head>
+<body>
+  <!-- Continuous Living WebGL Refractive Atmosphere -->
+  <canvas id="shader-backdrop" aria-hidden="true"></canvas>
+
+  <!-- Subtle Tactile Paper & Ink Grain Layer -->
+  <div class="atelier-grain" aria-hidden="true"></div>
+
+  <!-- Minimal Architectural Header -->
+  <header class="site-header">
+    <a href="#zenith" class="brand-mark" data-magnetic>
+      <span class="brand-glyph" aria-hidden="true"></span>
+      <span class="brand-name">Solaris Atelier</span>
+    </a>
+
+    <nav class="site-nav" aria-label="Exhibition chambers">
+      <a href="#tension-loom" class="nav-link" data-magnetic>Tension Loom</a>
+      <a href="#eclipse-corridor" class="nav-link" data-magnetic>Eclipse Gallery</a>
+      <a href="#prism-deck" class="nav-link" data-magnetic>Prism Deck</a>
+    </nav>
+  </header>
+
+  <main id="zenith">
+    <!-- ACT I: ASYMMETRIC SCULPTURAL HERO -->
+    <section class="hero-stage" aria-labelledby="hero-title">
+      <div class="hero-grid">
+        <div class="hero-col-left">
+          <p class="plate-label">Exhibition I &middot; Kinetic Matter &amp; Light</p>
+          <h1 id="hero-title" class="hero-title" data-split-chars>
+            <span class="line-wrap"><span class="line-inner">Form</span></span>
+            <span class="line-wrap"><span class="line-inner italic-serif">that</span></span>
+            <span class="line-wrap"><span class="line-inner">Breathes</span></span>
+          </h1>
+        </div>
+
+        <div class="hero-col-right">
+          <div class="hero-sculpture-badge" data-tilt-card>
+            <svg class="orbital-seal" viewBox="0 0 180 180" aria-hidden="true">
+              <defs>
+                <path id="seal-circle" d="M 90, 90 m -66, 0 a 66,66 0 1,1 132,0 a 66,66 0 1,1 -132,0" />
+              </defs>
+              <circle cx="90" cy="90" r="36" class="seal-core" />
+              <circle cx="90" cy="90" r="52" class="seal-ring" />
+              <text class="seal-text">
+                <textPath href="#seal-circle">SOLARIS ATELIER &bull; REAL-TIME PHYSICS &amp; SHADERS &bull; </textPath>
+              </text>
+            </svg>
+            <p class="badge-caption">Move across the canvas or scroll down to bend light, pluck tension strings, and shift the atmosphere.</p>
+          </div>
+
+          <div class="hero-manifesto">
+            <p class="manifesto-lead">
+              Every surface here obeys living physics—refractive liquid glass beneath your pointer, harmonic strings waiting to be plucked, and typography that stretches with your momentum.
+            </p>
+            <a href="#tension-loom" class="sculpted-link" data-magnetic>
+              <span>Enter the Instrument</span>
+              <span class="arrow-stem" aria-hidden="true">&rarr;</span>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="scroll-whisper" aria-hidden="true">
+        <span class="whisper-line"></span>
+        <span class="whisper-text">Descend into motion</span>
+      </div>
+    </section>
+
+    <!-- VELOCITY-COUPLED OPPOSING KINETIC RIBBONS -->
+    <section class="kinetic-ribbons" aria-label="Kinetic typographic ribbons">
+      <div class="ribbon-track ribbon-forward">
+        <div class="ribbon-inner" data-ribbon-dir="1">
+          <span>LIQUID REFRACTION</span>
+          <span class="ribbon-dot">&diams;</span>
+          <span class="italic-serif">Verlet Harmonics</span>
+          <span class="ribbon-dot">&diams;</span>
+          <span>ELASTIC ARCHITECTURE</span>
+          <span class="ribbon-dot">&diams;</span>
+          <span class="italic-serif">Solaris Atelier</span>
+          <span class="ribbon-dot">&diams;</span>
+          <span>LIQUID REFRACTION</span>
+          <span class="ribbon-dot">&diams;</span>
+          <span class="italic-serif">Verlet Harmonics</span>
+          <span class="ribbon-dot">&diams;</span>
+        </div>
+      </div>
+
+      <div class="ribbon-track ribbon-reverse">
+        <div class="ribbon-inner" data-ribbon-dir="-1">
+          <span class="italic-serif">Tactile Gravity</span>
+          <span class="ribbon-dot">&bull;</span>
+          <span>GLSL CAUSTICS</span>
+          <span class="ribbon-dot">&bull;</span>
+          <span class="italic-serif">Chromatic Shift</span>
+          <span class="ribbon-dot">&bull;</span>
+          <span>ZERO-BUILD CRAFT</span>
+          <span class="ribbon-dot">&bull;</span>
+          <span class="italic-serif">Tactile Gravity</span>
+          <span class="ribbon-dot">&bull;</span>
+          <span>GLSL CAUSTICS</span>
+          <span class="ribbon-dot">&bull;</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT II: INVENTED FEATURE 1 — THE TENSION LOOM (VERLET PHYSICS INSTRUMENT) -->
+    <section id="tension-loom" class="loom-section" aria-labelledby="loom-heading">
+      <div class="loom-header">
+        <div>
+          <p class="plate-label">Instrument II &middot; Interactive Verlet Sculpture</p>
+          <h2 id="loom-heading" class="section-title" data-reveal-lines>
+            The Tension <span class="italic-serif">Loom</span>
+          </h2>
+        </div>
+        <p class="section-note">
+          Grab and pull any luminous counterweight or pluck the suspended catenary strings directly on the stage. Release in zero gravity to watch the system orbit and re-anchor.
+        </p>
+      </div>
+
+      <div class="loom-stage-shell">
+        <canvas id="loom-canvas" aria-label="Interactive harmonic string and pendulum sculpture canvas. Drag nodes with pointer to disturb physics."></canvas>
+
+        <div class="loom-controls" role="region" aria-label="Physics parameters">
+          <label class="control-item">
+            <span class="control-meta"><span>Gravity</span><strong id="val-gravity">0.42</strong></span>
+            <input type="range" id="ctrl-gravity" min="0" max="1" step="0.02" value="0.42" />
+          </label>
+
+          <label class="control-item">
+            <span class="control-meta"><span>String Tension</span><strong id="val-tension">0.86</strong></span>
+            <input type="range" id="ctrl-tension" min="0.4" max="0.98" step="0.02" value="0.86" />
+          </label>
+
+          <label class="control-item">
+            <span class="control-meta"><span>Wind Drift</span><strong id="val-wind">0.35</strong></span>
+            <input type="range" id="ctrl-wind" min="0" max="1" step="0.02" value="0.35" />
+          </label>
+
+          <div class="loom-actions">
+            <button type="button" id="btn-zero-g" class="atelier-btn primary" data-magnetic>Zero-Gravity Burst</button>
+            <button type="button" id="btn-reset-loom" class="atelier-btn ghost" data-magnetic>Re-Anchor</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT III: THE ECLIPSE METAMORPHOSIS & HORIZONTAL EXHIBITION CORRIDOR -->
+    <section id="eclipse-corridor" class="eclipse-section" aria-labelledby="eclipse-heading">
+      <div class="eclipse-pin-wrap">
+        <div class="eclipse-intro">
+          <p class="plate-label">Chamber III &middot; Chromatic Metamorphosis</p>
+          <h2 id="eclipse-heading" class="section-title">
+            Entering the <span class="italic-serif">Eclipse</span>
+          </h2>
+          <p class="eclipse-sub">Scroll glides horizontally through four kinetic studies as sunlit mineral shifts into bioluminescent glass.</p>
+        </div>
+
+        <div class="horizontal-track" id="horizontal-track">
+          <article class="study-card" data-tilt-card>
+            <div class="study-visual study-1">
+              <svg viewBox="0 0 260 200" class="study-svg" aria-hidden="true">
+                <circle cx="130" cy="100" r="64" class="svg-stroke-accent" />
+                <ellipse cx="130" cy="100" rx="92" ry="30" class="svg-stroke-soft morph-ellipse" />
+                <circle cx="130" cy="100" r="16" class="svg-fill-accent" />
+              </svg>
+            </div>
+            <div class="study-body">
+              <span class="study-index">Study 01</span>
+              <h3>Orbital Refraction</h3>
+              <p>Raymarched liquid glass caustics react dynamically to scroll acceleration and pointer velocity.</p>
+            </div>
+          </article>
+
+          <article class="study-card" data-tilt-card>
+            <div class="study-visual study-2">
+              <svg viewBox="0 0 260 200" class="study-svg" aria-hidden="true">
+                <path d="M20,100 Q85,20 130,100 T240,100" class="svg-stroke-accent wave-path-a" />
+                <path d="M20,100 Q85,180 130,100 T240,100" class="svg-stroke-soft wave-path-b" />
+                <line x1="20" y1="100" x2="240" y2="100" class="svg-hairline" />
+              </svg>
+            </div>
+            <div class="study-body">
+              <span class="study-index">Study 02</span>
+              <h3>Harmonic Damping</h3>
+              <p>Multi-link Verlet constraints simulate crisp cloth tension and buoyant sculptural oscillation.</p>
+            </div>
+          </article>
+
+          <article class="study-card" data-tilt-card>
+            <div class="study-visual study-3">
+              <svg viewBox="0 0 260 200" class="study-svg" aria-hidden="true">
+                <rect x="65" y="42" width="130" height="116" rx="18" class="svg-stroke-soft" />
+                <rect x="85" y="58" width="90" height="84" rx="10" class="svg-stroke-accent rotate-slow" />
+                <polygon points="130,72 156,122 104,122" class="svg-fill-accent" />
+              </svg>
+            </div>
+            <div class="study-body">
+              <span class="study-index">Study 03</span>
+              <h3>Perspective Equilibrium</h3>
+              <p>3D tilt planes respond with damped spring inertia—keeping the natural system cursor clean and sharp.</p>
+            </div>
+          </article>
+
+          <article class="study-card" data-tilt-card>
+            <div class="study-visual study-4">
+              <svg viewBox="0 0 260 200" class="study-svg" aria-hidden="true">
+                <circle cx="95" cy="100" r="46" class="svg-stroke-accent" />
+                <circle cx="165" cy="100" r="46" class="svg-stroke-soft" />
+                <path d="M130,58 A46,46 0 0,1 130,142 A46,46 0 0,1 130,58 Z" class="svg-fill-accent" />
+              </svg>
+            </div>
+            <div class="study-body">
+              <span class="study-index">Study 04</span>
+              <h3>Chromatic Threshold</h3>
+              <p>Warm parchment dissolves seamlessly into nocturnal botanical emerald at the heart of the scroll journey.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT IV: INVENTED FEATURE 2 — THE CHROMATIC PRISM & CHOREOGRAPHY DECK -->
+    <section id="prism-deck" class="prism-section" aria-labelledby="prism-heading">
+      <div class="prism-layout">
+        <div class="prism-copy">
+          <p class="plate-label">Instrument IV &middot; Live Shader &amp; Motion Director</p>
+          <h2 id="prism-heading" class="section-title" data-reveal-lines>
+            The Prism <span class="italic-serif">Deck</span>
+          </h2>
+          <p class="manifesto-lead">
+            Take direct control of the WebGL liquid-glass shader and the page’s kinetic typography engine. Tune viscosity, refraction, and elastic skew in real time—then capture a crisp frame of your composition.
+          </p>
+
+          <div class="preset-pills" role="group" aria-label="Atmosphere presets">
+            <button type="button" class="preset-btn is-active" data-preset="solaris" data-magnetic>Sunlit Amber</button>
+            <button type="button" class="preset-btn" data-preset="botanical" data-magnetic>Botanical Glass</button>
+            <button type="button" class="preset-btn" data-preset="kinetic" data-magnetic>High Tide</button>
+          </div>
+        </div>
+
+        <div class="prism-console" data-tilt-card>
+          <div class="console-sliders">
+            <label class="control-item">
+              <span class="control-meta"><span>Liquid Viscosity</span><strong id="val-viscosity">1.20</strong></span>
+              <input type="range" id="ctrl-viscosity" min="0.4" max="2.6" step="0.05" value="1.20" />
+            </label>
+
+            <label class="control-item">
+              <span class="control-meta"><span>Wave Frequency</span><strong id="val-frequency">2.10</strong></span>
+              <input type="range" id="ctrl-frequency" min="0.8" max="4.5" step="0.05" value="2.10" />
+            </label>
+
+            <label class="control-item">
+              <span class="control-meta"><span>Glass Refraction</span><strong id="val-refraction">0.65</strong></span>
+              <input type="range" id="ctrl-refraction" min="0.1" max="1.4" step="0.05" value="0.65" />
+            </label>
+
+            <label class="control-item">
+              <span class="control-meta"><span>Type Velocity Skew</span><strong id="val-elasticity">1.00</strong></span>
+              <input type="range" id="ctrl-elasticity" min="0" max="2.5" step="0.05" value="1.00" />
+            </label>
+          </div>
+
+          <div class="console-footer">
+            <button type="button" id="btn-capture-art" class="atelier-btn primary" data-magnetic>
+              Capture Art Print (PNG)
+            </button>
+            <span id="capture-feedback" class="capture-status" aria-live="polite"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- PEAK-END CLOSING SIGNATURE -->
+  <footer class="atelier-footer">
+    <div class="footer-top">
+      <p class="plate-label">Colophon &middot; Zero-Build Pure Web Architecture</p>
+      <h2 class="footer-display" data-reveal-lines>
+        Crafted in pure light, <span class="italic-serif">physics &amp; motion.</span>
+      </h2>
+    </div>
+
+    <div class="footer-bottom">
+      <p class="footer-meta">Three.js GLSL &bull; Custom Verlet Canvas &bull; Lenis &amp; GSAP ScrollTrigger</p>
+      <button type="button" id="btn-zenith" class="zenith-trigger" data-magnetic>
+        <span>Return to Zenith</span>
+        <span aria-hidden="true">&uarr;</span>
+      </button>
+    </div>
+  </footer>
+</body>
+</html>
