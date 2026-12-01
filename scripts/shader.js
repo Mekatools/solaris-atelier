@@ -111,8 +111,10 @@ export function createShaderEngine(canvas) {
       vec2 mouse = (uPointer - 0.5) * aspect;
 
       float t = uTime * (0.18 / max(uViscosity, 0.3));
-      float dist = length(uv - mouse);
-      vec2 pointerWarp = normalize(uv - mouse + 0.0001) * exp(-dist * 3.4) * 0.22 * uRefraction;
+      vec2 diff = uv - mouse;
+      float dist = length(diff);
+      // Silky Gaussian lens push—smooth everywhere with zero center pinch
+      vec2 pointerWarp = diff * exp(-dist * dist * 6.5) * 0.45 * uRefraction;
 
       vec2 q = vec2(
         fbm(uv * uFrequency + vec2(t * 0.6, t * 0.35) + pointerWarp),
@@ -137,7 +139,7 @@ export function createShaderEngine(canvas) {
       vec3 nightAmber = vec3(0.910, 0.616, 0.235);   // #E89D3C
       vec3 nightColor = mix(nightBase, nightMoss, caustic * 0.75);
       nightColor = mix(nightColor, nightMist, ribbonGlow * 0.22);
-      nightColor += nightAmber * exp(-dist * 3.8) * 0.18 * uRefraction;
+      nightColor += nightAmber * exp(-dist * 3.8) * 0.16 * uRefraction;
 
       vec3 finalColor = mix(dayColor, nightColor, clamp(uEclipse, 0.0, 1.0));
       gl_FragColor = vec4(finalColor, 0.92);
